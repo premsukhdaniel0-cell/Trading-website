@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX TRADES — Elite Market Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* =============================================
+     APEX TRADES — Full Website Stylesheet
+     Replace "APEX TRADES" with your brand name
+     Replace placeholder stats with your real data
+     ============================================= */
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #8B6F35;
+    --black: #060608;
+    --surface: #0C0C10;
+    --surface2: #131318;
+    --surface3: #1A1A22;
+    --text: #E8E4DC;
+    --text-dim: #8A8578;
+    --green: #27AE60;
+    --red: #E74C3C;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.35;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 60px;
+    background: linear-gradient(to bottom, rgba(6,6,8,0.96), transparent);
+    backdrop-filter: blur(10px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 22px;
+    font-weight: 600; letter-spacing: 0.3em; color: var(--gold);
+    text-decoration: none; text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text-dim); text-decoration: none; transition: color 0.3s; font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--black); background: var(--gold); padding: 10px 24px;
+    text-decoration: none; font-weight: 600; transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    position: relative; padding: 140px 60px 100px; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      linear-gradient(160deg, #060608 0%, #0C0C12 50%, #060608 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridDrift 20s linear infinite;
+  }
+  @keyframes gridDrift { 0%{transform:translateY(0)} 100%{transform:translateY(60px)} }
+
+  .hero-chart {
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    width: 55%; height: 70%; opacity: 0.15;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 640px; }
+  .hero-tag {
+    display: inline-block; font-size: 10px; letter-spacing: 0.4em;
+    text-transform: uppercase; color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3); padding: 6px 16px;
+    margin-bottom: 40px; animation: fadeUp 0.8s ease forwards; opacity: 0; animation-delay: 0.2s;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 6vw, 88px); font-weight: 300;
+    line-height: 1; letter-spacing: -0.01em; margin-bottom: 30px;
+    animation: fadeUp 0.8s ease forwards; opacity: 0; animation-delay: 0.4s;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 14px; line-height: 1.8; color: var(--text-dim);
+    max-width: 460px; margin-bottom: 50px;
+    animation: fadeUp 0.8s ease forwards; opacity: 0; animation-delay: 0.6s;
+  }
+  .hero-actions {
+    display: flex; gap: 20px; align-items: center;
+    animation: fadeUp 0.8s ease forwards; opacity: 0; animation-delay: 0.8s;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--black); padding: 14px 36px;
+    font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+    font-weight: 600; text-decoration: none; font-family: 'Montserrat', sans-serif;
+    transition: all 0.3s; cursor: pointer; border: none;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.3); }
+  .btn-ghost {
+    color: var(--text-dim); font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; text-decoration: none;
+    border-bottom: 1px solid rgba(138,133,120,0.3); padding-bottom: 2px;
+    transition: color 0.3s; font-weight: 500;
+  }
+  .btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+
+  .stats-bar {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    display: grid; grid-template-columns: repeat(4,1fr);
+    border-top: 1px solid rgba(201,168,76,0.12);
+    animation: fadeUp 0.8s ease forwards; opacity: 0; animation-delay: 1s;
+  }
+  .stat-item {
+    padding: 28px 60px; border-right: 1px solid rgba(201,168,76,0.08);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Space Mono', monospace; font-size: 28px; color: var(--gold); margin-bottom: 6px; }
+  .stat-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SHARED ── */
+  section { padding: 120px 60px; }
+  .section-label {
+    font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::before { content:''; width:40px; height:1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px); font-weight: 300;
+    line-height: 1.1; margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background: var(--surface); overflow: hidden; padding: 14px 0;
+    white-space: nowrap;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .ticker { display: inline-block; animation: ticker 30s linear infinite; }
+  @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  .ticker span { font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.1em; margin:0 30px; color:var(--text-dim); }
+  .ticker .up { color: var(--green); }
+  .ticker .dn { color: var(--red); }
+  .ticker .sym { color: var(--gold); font-weight: 700; }
+
+  /* ── ABOUT ── */
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; max-width:1200px; margin:0 auto; }
+  .about-img-placeholder {
+    width:100%; aspect-ratio:3/4; background:var(--surface2);
+    border:1px solid rgba(201,168,76,0.15); display:flex;
+    align-items:center; justify-content:center; position:relative; overflow:hidden;
+  }
+  .about-img-placeholder::before {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 50%, rgba(201,168,76,0.03) 100%);
+  }
+  .about-img-placeholder svg { opacity:0.2; width:80px; }
+  .about-img-label {
+    position:absolute; bottom:20px; left:20px; font-size:10px;
+    letter-spacing:0.3em; text-transform:uppercase; color:var(--gold-dim);
+    border:1px solid rgba(201,168,76,0.2); padding:6px 14px;
+  }
+  .gold-line { width:2px; height:60px; background:linear-gradient(to bottom,var(--gold),transparent); margin:30px 0; }
+  .about-body { font-size:14px; line-height:1.9; color:var(--text-dim); margin-bottom:30px; }
+  .credentials { display:flex; flex-direction:column; gap:16px; margin-top:40px; }
+  .cred-item {
+    display:flex; align-items:flex-start; gap:16px; padding:16px 20px;
+    border:1px solid rgba(201,168,76,0.1); background:rgba(201,168,76,0.02);
+    transition: border-color 0.3s;
+  }
+  .cred-item:hover { border-color: rgba(201,168,76,0.3); }
+  .cred-icon { color:var(--gold); font-size:18px; flex-shrink:0; margin-top:2px; }
+  .cred-text strong { display:block; font-size:13px; font-weight:600; color:var(--text); margin-bottom:4px; }
+  .cred-text span { font-size:12px; color:var(--text-dim); }
+
+  /* ── TRADES ── */
+  .trades-section { background: var(--surface); }
+  .trades-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:60px; max-width:1200px; margin-left:auto; margin-right:auto; }
+  .filter-tabs { display:flex; gap:4px; }
+  .tab {
+    padding:8px 20px; font-size:11px; letter-spacing:0.15em; text-transform:uppercase;
+    background:transparent; border:1px solid rgba(201,168,76,0.15); color:var(--text-dim);
+    cursor:pointer; font-family:'Montserrat',sans-serif; transition:all 0.2s;
+  }
+  .tab.active, .tab:hover { background:rgba(201,168,76,0.1); border-color:var(--gold); color:var(--gold); }
+  .trades-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; max-width:1200px; margin:0 auto; }
+  .trade-card {
+    background:var(--surface2); padding:32px;
+    border:1px solid rgba(201,168,76,0.06); transition:all 0.3s;
+    position:relative; overflow:hidden; cursor:pointer;
+  }
+  .trade-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform 0.3s;
+  }
+  .trade-card:hover::before { transform:scaleX(1); }
+  .trade-card:hover { background:var(--surface3); transform:translateY(-2px); }
+  .trade-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px; }
+  .trade-symbol { font-family:'Space Mono',monospace; font-size:20px; font-weight:700; color:var(--gold); }
+  .trade-type { font-size:10px; letter-spacing:0.2em; text-transform:uppercase; padding:4px 10px; font-weight:600; }
+  .trade-type.long { background:rgba(30,122,74,0.2); color:var(--green); border:1px solid rgba(39,174,96,0.3); }
+  .trade-type.short { background:rgba(231,76,60,0.15); color:var(--red); border:1px solid rgba(231,76,60,0.3); }
+  .trade-pnl { font-family:'Cormorant Garamond',serif; font-size:42px; font-weight:300; margin:16px 0; }
+  .trade-pnl.win { color: var(--green); }
+  .trade-pnl.loss { color: var(--red); }
+  .trade-details { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; padding-top:20px; border-top:1px solid rgba(201,168,76,0.08); }
+  .trade-detail-item label { display:block; font-size:9px; letter-spacing:0.25em; text-transform:uppercase; color:var(--text-dim); margin-bottom:4px; }
+  .trade-detail-item span { font-family:'Space Mono',monospace; font-size:12px; color:var(--text); }
+  .trade-date { font-size:11px; color:var(--text-dim); margin-bottom:8px; }
+  .trade-note { font-size:12px; line-height:1.7; color:var(--text-dim); margin-top:16px; font-style:italic; }
+  .mini-chart { display:flex; align-items:flex-end; gap:3px; height:40px; margin-top:20px; }
+  .mini-bar { flex:1; border-radius:1px; }
+  .mini-bar.up { background:rgba(39,174,96,0.4); }
+  .mini-bar.dn { background:rgba(231,76,60,0.4); }
+  .mini-bar.neu { background:rgba(201,168,76,0.2); }
+
+  /* ── ANALYSIS ── */
+  .analysis-layout { display:grid; grid-template-columns:1fr 1.5fr; gap:60px; max-width:1200px; margin:0 auto; }
+  .analysis-sidebar { display:flex; flex-direction:column; gap:20px; }
+  .analysis-topic {
+    padding:20px 24px; border:1px solid rgba(201,168,76,0.1); cursor:pointer;
+    transition:all 0.2s; display:flex; justify-content:space-between; align-items:center;
+  }
+  .analysis-topic:hover, .analysis-topic.active { border-color:var(--gold); background:rgba(201,168,76,0.05); }
+  .analysis-topic-title { font-size:13px; font-weight:500; margin-bottom:4px; }
+  .analysis-topic-date { font-size:11px; color:var(--text-dim); }
+  .analysis-topic-arrow { color:var(--gold); font-size:18px; }
+  .analysis-main { background:var(--surface); border:1px solid rgba(201,168,76,0.1); padding:48px; }
+  .analysis-category { font-size:10px; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
+  .analysis-headline { font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:300; line-height:1.2; margin-bottom:24px; }
+  .analysis-text { font-size:14px; line-height:1.9; color:var(--text-dim); margin-bottom:20px; }
+  .analysis-highlight {
+    border-left:2px solid var(--gold); padding-left:20px; margin:30px 0;
+    font-family:'Cormorant Garamond',serif; font-size:20px; font-style:italic; line-height:1.5; color:var(--text);
+  }
+  .analysis-tags { display:flex; gap:10px; flex-wrap:wrap; margin-top:30px; }
+  .tag { font-size:10px; letter-spacing:0.2em; text-transform:uppercase; padding:5px 14px; border:1px solid rgba(201,168,76,0.2); color:var(--text-dim); }
+
+  /* ── PERFORMANCE ── */
+  .perf-section { background: var(--surface); }
+  .perf-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:40px; max-width:1200px; margin:0 auto; }
+  .perf-big-stat {
+    background:var(--surface2); border:1px solid rgba(201,168,76,0.1);
+    padding:50px; position:relative; overflow:hidden;
+  }
+  .perf-big-stat::after {
+    content:attr(data-num); position:absolute; right:-20px; bottom:-30px;
+    font-family:'Cormorant Garamond',serif; font-size:140px; font-weight:300;
+    color:rgba(201,168,76,0.04); line-height:1; pointer-events:none;
+  }
+  .perf-value { font-family:'Cormorant Garamond',serif; font-size:72px; font-weight:300; color:var(--gold); line-height:1; margin-bottom:10px; }
+  .perf-title { font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-dim); margin-bottom:20px; }
+  .perf-desc { font-size:13px; line-height:1.7; color:var(--text-dim); }
+  .monthly-breakdown { grid-column:span 2; background:var(--surface2); border:1px solid rgba(201,168,76,0.1); padding:40px; }
+  .month-bars { display:grid; grid-template-columns:repeat(12,1fr); gap:8px; margin-top:30px; align-items:end; height:120px; }
+  .month-col { display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end; }
+  .month-bar { width:100%; border-radius:2px 2px 0 0; min-height:4px; }
+  .month-bar.pos { background:linear-gradient(to top,rgba(39,174,96,0.6),rgba(39,174,96,0.3)); }
+  .month-bar.neg { background:linear-gradient(to top,rgba(231,76,60,0.6),rgba(231,76,60,0.3)); }
+  .month-label { font-family:'Space Mono',monospace; font-size:9px; color:var(--text-dim); text-transform:uppercase; }
+
+  /* ── JOIN ── */
+  .join-section { text-align:center; position:relative; overflow:hidden; }
+  .join-bg { position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%); }
+  .join-content { position:relative; z-index:2; max-width:600px; margin:0 auto; }
+  .join-title { font-family:'Cormorant Garamond',serif; font-size:clamp(40px,5vw,64px); font-weight:300; line-height:1.1; margin-bottom:20px; }
+  .join-sub { font-size:14px; color:var(--text-dim); line-height:1.8; margin-bottom:50px; }
+  .email-form { display:flex; max-width:460px; margin:0 auto 20px; }
+  .email-input {
+    flex:1; background:var(--surface2); border:1px solid rgba(201,168,76,0.2); border-right:none;
+    padding:14px 20px; color:var(--text); font-family:'Montserrat',sans-serif; font-size:13px; outline:none; transition:border-color 0.3s;
+  }
+  .email-input::placeholder { color:var(--text-dim); }
+  .email-input:focus { border-color:var(--gold); }
+  .fine-print { font-size:11px; color:var(--text-dim); }
+
+  /* ── FOOTER ── */
+  footer { background:var(--surface); border-top:1px solid rgba(201,168,76,0.1); padding:60px; }
+  .footer-inner { display:grid; grid-template-columns:2fr 1fr 1fr; gap:60px; max-width:1200px; margin:0 auto 40px; }
+  .footer-brand { font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--gold); letter-spacing:0.2em; margin-bottom:16px; }
+  .footer-desc { font-size:13px; color:var(--text-dim); line-height:1.8; max-width:300px; }
+  .footer-heading { font-size:10px; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
+  .footer-links { list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .footer-links a { font-size:13px; color:var(--text-dim); text-decoration:none; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--gold); }
+  .footer-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:30px; border-top:1px solid rgba(201,168,76,0.08); max-width:1200px; margin:0 auto; }
+  .footer-copy { font-size:11px; color:var(--text-dim); }
+  .footer-disclaimer { font-size:10px; color:rgba(138,133,120,0.5); max-width:500px; text-align:right; line-height:1.6; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .hero { padding: 120px 24px 100px; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); }
+    .stat-item { padding: 20px 24px; }
+    .hero-chart { display: none; }
+    .about-grid, .analysis-layout { grid-template-columns: 1fr; }
+    .trades-grid { grid-template-columns: 1fr; }
+    .perf-grid { grid-template-columns: 1fr; }
+    .monthly-breakdown { grid-column: span 1; }
+    .footer-inner { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .footer-disclaimer { text-align: center; }
+    .email-form { flex-direction: column; }
+    .email-input { border-right: 1px solid rgba(201,168,76,0.2); border-bottom: none; }
+    .trades-header { flex-direction: column; gap: 24px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+     Edit: nav-logo text, nav links, nav-cta text
+═══════════════════════════════════════════ -->
+<nav>
+  <a href="#" class="nav-logo">Apex Trades</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#trades">Trade Log</a></li>
+    <li><a href="#analysis">Analysis</a></li>
+    <li><a href="#performance">Performance</a></li>
+  </ul>
+  <a href="#join" class="nav-cta">Join Free</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO SECTION
+     Edit: hero-tag, hero-title, hero-sub, stats
+═══════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <svg class="hero-chart" viewBox="0 0 600 300" fill="none">
+    <polyline points="0,250 60,220 120,240 180,160 240,180 300,100 360,120 420,60 480,90 540,40 600,20" stroke="#C9A84C" stroke-width="2"/>
+    <polyline points="0,250 60,220 120,240 180,160 240,180 300,100 360,120 420,60 480,90 540,40 600,20 600,300 0,300" fill="url(#hg)"/>
+    <defs>
+      <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <line x1="0" y1="75" x2="600" y2="75" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="4,8" opacity="0.4"/>
+    <line x1="0" y1="150" x2="600" y2="150" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="4,8" opacity="0.4"/>
+    <line x1="0" y1="225" x2="600" y2="225" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="4,8" opacity="0.4"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-tag">6 Years · Real Trades · No Noise</div>
+    <h1 class="hero-title">Where <em>Precision</em><br>Meets the<br>Market.</h1>
+    <p class="hero-sub">Live trade calls, post-trade breakdowns, and institutional-grade analysis — shared transparently, every session.</p>
+    <div class="hero-actions">
+      <a href="#trades" class="btn-primary">View Trade Log</a>
+      <a href="#about" class="btn-ghost">My Story</a>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <!-- ★ EDIT THESE STATS WITH YOUR REAL NUMBERS ★ -->
+    <div class="stat-item"><div class="stat-num">6+</div><div class="stat-label">Years Active</div></div>
+    <div class="stat-item"><div class="stat-num">847</div><div class="stat-label">Trades Logged</div></div>
+    <div class="stat-item"><div class="stat-num">73%</div><div class="stat-label">Win Rate</div></div>
+    <div class="stat-item"><div class="stat-num">3.2R</div><div class="stat-label">Avg Risk/Reward</div></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="tickerInner"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     ABOUT SECTION
+     Edit: section-title, about-body paragraphs,
+     credentials, replace placeholder with real photo
+═══════════════════════════════════════════ -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <!-- REPLACE this div with: <img src="your-photo.jpg" style="width:100%;"> -->
+      <div class="about-img-placeholder">
+        <svg viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="28" r="16" stroke="#C9A84C" stroke-width="1.5"/>
+          <path d="M10 72 C10 54 70 54 70 72" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+        </svg>
+        <div class="about-img-label">Your Photo Here</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">The Trader</div>
+      <h2 class="section-title">Six Years in the<br><em>Trenches.</em></h2>
+      <div class="gold-line"></div>
+      <p class="about-body">I didn't start with a prop firm or a Bloomberg terminal. I started with a laptop, a $5,000 account, and an obsession with understanding why markets move the way they do.</p>
+      <p class="about-body">After six years of full-time trading across futures, equities, and crypto — through bull runs, flash crashes, and everything in between — I built a methodology that prioritises capital preservation above all else.</p>
+      <p class="about-body">This site is my open trading journal. Every entry, every exit, every analysis — published here for full transparency.</p>
+      <div class="credentials">
+        <div class="cred-item"><div class="cred-icon">◈</div><div class="cred-text"><strong>Instruments Traded</strong><span>NQ, ES, BTC, Equities, ETFs</span></div></div>
+        <div class="cred-item"><div class="cred-icon">◈</div><div class="cred-text"><strong>Methodology</strong><span>Price Action · Volume · Market Structure</span></div></div>
+        <div class="cred-item"><div class="cred-icon">◈</div><div class="cred-text"><strong>Trading Sessions</strong><span>London Open · New York Open</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TRADE LOG
+     Edit: trades array in the JS below
+═══════════════════════════════════════════ -->
+<section class="trades-section" id="trades">
+  <div class="trades-header">
+    <div>
+      <div class="section-label">Trade Log</div>
+      <h2 class="section-title">Recent <em>Positions</em></h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="tab active" onclick="filterTrades(this,'all')">All</button>
+      <button class="tab" onclick="filterTrades(this,'long')">Long</button>
+      <button class="tab" onclick="filterTrades(this,'short')">Short</button>
+      <button class="tab" onclick="filterTrades(this,'win')">Winners</button>
+    </div>
+  </div>
+  <div class="trades-grid" id="tradesGrid"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ANALYSIS SECTION
+     Edit: article topics and main article content
+═══════════════════════════════════════════ -->
+<section id="analysis">
+  <div style="max-width:1200px;margin:0 auto 60px;">
+    <div class="section-label">Market Analysis</div>
+    <h2 class="section-title">The <em>Thinking</em> Behind the Trade</h2>
+  </div>
+  <div class="analysis-layout">
+    <div class="analysis-sidebar">
+      <div class="analysis-topic active"><div><div class="analysis-topic-title">NQ Resistance Rejection — Why I Shorted</div><div class="analysis-topic-date">Apr 14, 2026</div></div><span class="analysis-topic-arrow">→</span></div>
+      <div class="analysis-topic"><div><div class="analysis-topic-title">The London Session Edge Most Traders Ignore</div><div class="analysis-topic-date">Apr 10, 2026</div></div><span class="analysis-topic-arrow">→</span></div>
+      <div class="analysis-topic"><div><div class="analysis-topic-title">How I Define Risk Before Every Trade</div><div class="analysis-topic-date">Apr 5, 2026</div></div><span class="analysis-topic-arrow">→</span></div>
+      <div class="analysis-topic"><div><div class="analysis-topic-title">Reading Institutional Order Flow on the 15m</div><div class="analysis-topic-date">Mar 28, 2026</div></div><span class="analysis-topic-arrow">→</span></div>
+    </div>
+    <div class="analysis-main">
+      <div class="analysis-category">Futures · NQ100 · Short</div>
+      <h3 class="analysis-headline">NQ Resistance Rejection — Why I Shorted at 21,900</h3>
+      <p class="analysis-text">Coming into Tuesday's session, the Nasdaq 100 had been grinding higher for three consecutive days. On the surface this looked bullish — but the internal structure was telling a different story. Volume on the up-days was declining, and we were approaching a major weekly resistance zone.</p>
+      <div class="analysis-highlight">"The best trades don't require conviction. They require confluence. When three independent signals align, the trade almost makes itself."</div>
+      <p class="analysis-text">I waited for a 15-minute close below the prior session's low — a simple but powerful confirmation signal. Entry at market open, stop placed above the failed high, two targets defined before I pressed the button. The result: a clean 3.8R winner.</p>
+      <div class="analysis-tags">
+        <span class="tag">Price Action</span>
+        <span class="tag">NQ Futures</span>
+        <span class="tag">Short Setup</span>
+        <span class="tag">Risk Management</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PERFORMANCE
+     Edit: perf-value numbers, perf-desc text,
+     and perf array in JS below
+═══════════════════════════════════════════ -->
+<section class="perf-section" id="performance">
+  <div style="max-width:1200px;margin:0 auto 60px;">
+    <div class="section-label">Verified Results</div>
+    <h2 class="section-title">Performance <em>Breakdown</em></h2>
+  </div>
+  <div class="perf-grid">
+    <div class="perf-big-stat" data-num="73%"><div class="perf-value">73%</div><div class="perf-title">Win Rate — 12 Month Rolling</div><p class="perf-desc">Across 184 logged trades in the last 12 months. All entries and exits published in real time.</p></div>
+    <div class="perf-big-stat" data-num="3.2"><div class="perf-value">3.2R</div><div class="perf-title">Average Risk/Reward</div><p class="perf-desc">Risking 1 unit to make 3.2 on average. The math does the work when you let it.</p></div>
+    <div class="monthly-breakdown">
+      <div class="section-label" style="margin-bottom:10px;">Monthly P&L — 2025</div>
+      <div class="month-bars" id="monthBars"></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join-section" id="join">
+  <div class="join-bg"></div>
+  <div class="join-content">
+    <div class="section-label" style="justify-content:center;">Free Access</div>
+    <h2 class="join-title">Get Trade Alerts<br><em>Before</em> They Happen</h2>
+    <p class="join-sub">Join hundreds of traders receiving pre-market analysis and live trade notifications — completely free, no fluff.</p>
+    <div class="email-form">
+      <input type="email" class="email-input" id="emailIn" placeholder="your@email.com">
+      <button class="btn-primary" onclick="handleJoin(this)">Subscribe</button>
+    </div>
+    <p class="fine-print">No spam. Unsubscribe any time. This is not financial advice.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">APEX TRADES</div>
+      <p class="footer-desc">A transparent trading journal by a full-time trader with 6 years of live market experience. All trades are real.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#trades">Trade Log</a></li>
+        <li><a href="#analysis">Analysis</a></li>
+        <li><a href="#performance">Performance</a></li>
+        <li><a href="#join">Newsletter</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Connect</div>
+      <ul class="footer-links">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">Twitter / X</a></li>
+        <li><a href="#">Discord</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Apex Trades. Built for transparency.</span>
+    <span class="footer-disclaimer">All content is for educational purposes only. Nothing on this site constitutes financial advice. Trading involves significant risk of loss.</span>
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════
+// ★ EDIT YOUR TRADES HERE ★
+// Add/remove objects in this array.
+// Fields: sym, type (long/short), date, pnl, r, entry, exit, note, win (true/false)
+// ══════════════════════════════════════════
+const trades = [
+  { sym:'NQ',   type:'short', date:'Apr 14, 2026', pnl:'+$3,840', r:'+3.8R', entry:'21,904', exit:'21,612', note:'Resistance rejection at major weekly level. Volume divergence confirmed.',  win:true  },
+  { sym:'BTC',  type:'long',  date:'Apr 11, 2026', pnl:'+$2,100', r:'+2.1R', entry:'64,200', exit:'66,600', note:'Breakout retest on the 4H with strong volume confirmation.',               win:true  },
+  { sym:'ES',   type:'long',  date:'Apr 9, 2026',  pnl:'-$980',   r:'-1.0R', entry:'5,288',  exit:'5,268',  note:'Stop hit cleanly. Setup was valid — market had other ideas.',              win:false },
+  { sym:'AAPL', type:'short', date:'Apr 7, 2026',  pnl:'+$1,620', r:'+1.6R', entry:'192.40', exit:'189.10', note:'Pre-earnings distribution. Took partial at T1, held runner to T2.',        win:true  },
+  { sym:'GC',   type:'long',  date:'Apr 3, 2026',  pnl:'+$4,200', r:'+4.2R', entry:'2,318',  exit:'2,402',  note:'Macro tailwind + technical confluence. Best trade of the month.',          win:true  },
+  { sym:'NQ',   type:'long',  date:'Apr 1, 2026',  pnl:'+$2,640', r:'+2.6R', entry:'21,340', exit:'21,600', note:'Opening range breakout. Clean execution, both targets hit.',               win:true  },
+];
+
+// ══════════════════════════════════════════
+// ★ EDIT MONTHLY PERFORMANCE HERE ★
+// One number per month (Jan-Dec), positive = profit, negative = loss
+// ══════════════════════════════════════════
+const perf = [4.2, -1.1, 8.7, 3.1, 6.4, -2.3, 9.8, 5.5, 3.2, 7.1, -0.8, 11.2];
+
+// ══════════════════════════════════════════
+// ★ EDIT TICKER SYMBOLS HERE ★
+// ══════════════════════════════════════════
+const tickerData = [
+  { sym:'NQ', price:'21,847.50', change:'+1.2%', up:true },
+  { sym:'ES', price:'5,312.25',  change:'+0.8%', up:true },
+  { sym:'GC', price:'2,381.40',  change:'-0.3%', up:false },
+  { sym:'CL', price:'78.92',     change:'+0.5%', up:true },
+  { sym:'BTC',price:'67,420',    change:'+2.1%', up:true },
+  { sym:'AAPL',price:'189.30',   change:'-0.4%', up:false },
+  { sym:'TSLA',price:'174.50',   change:'+3.2%', up:true },
+  { sym:'SPY', price:'531.80',   change:'+0.9%', up:true },
+];
+
+// ── TICKER BUILD ──
+(function buildTicker(){
+  const inner = document.getElementById('tickerInner');
+  const html = [...tickerData,...tickerData].map(t =>
+    `<span><span class="sym">${t.sym}</span> ${t.price} <span class="${t.up?'up':'dn'}">${t.up?'▲':'▼'} ${t.change}</span></span>`
+  ).join('');
+  inner.innerHTML = html;
+})();
+
+// ── TRADES RENDER ──
+function renderTrades(filter='all'){
+  const grid = document.getElementById('tradesGrid');
+  const list = trades.filter(t =>
+    filter==='all' ? true :
+    filter==='win' ? t.win :
+    t.type === filter
+  );
+  grid.innerHTML = list.map(t => {
+    const bars = Array.from({length:12},(_,i)=>({h:20+Math.random()*80,up:t.win?(i>5):(i<5)}));
+    return `<div class="trade-card">
+      <div class="trade-date">${t.date}</div>
+      <div class="trade-header">
+        <div class="trade-symbol">${t.sym}</div>
+        <div class="trade-type ${t.type}">${t.type.toUpperCase()}</div>
+      </div>
+      <div class="trade-pnl ${t.win?'win':'loss'}">${t.pnl}</div>
+      <div class="trade-details">
+        <div class="trade-detail-item"><label>Entry</label><span>${t.entry}</span></div>
+        <div class="trade-detail-item"><label>Exit</label><span>${t.exit}</span></div>
+        <div class="trade-detail-item"><label>Result</label><span>${t.r}</span></div>
+        <div class="trade-detail-item"><label>Outcome</label><span style="color:${t.win?'#27AE60':'#E74C3C'}">${t.win?'WIN':'LOSS'}</span></div>
+      </div>
+      <p class="trade-note">"${t.note}"</p>
+      <div class="mini-chart">${bars.map(b=>`<div class="mini-bar ${b.up?'up':'dn'}" style="height:${b.h}%"></div>`).join('')}</div>
+    </div>`;
+  }).join('');
+  // re-observe for scroll reveal
+  document.querySelectorAll('.trade-card').forEach(reveal);
+}
+
+function filterTrades(btn,f){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderTrades(f);
+}
+
+renderTrades();
+
+// ── MONTHLY BARS ──
+(function buildMonths(){
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const max = Math.max(...perf.map(Math.abs));
+  document.getElementById('monthBars').innerHTML = months.map((m,i)=>{
+    const h = Math.round((Math.abs(perf[i])/max)*90)+10;
+    return `<div class="month-col">
+      <div class="month-bar ${perf[i]>=0?'pos':'neg'}" style="height:${h}px" title="${perf[i]>0?'+':''}${perf[i]}%"></div>
+      <span class="month-label">${m}</span>
+    </div>`;
+  }).join('');
+})();
+
+// ── NEWSLETTER ──
+function handleJoin(btn){
+  const inp = document.getElementById('emailIn');
+  if(!inp.value||!inp.value.includes('@')){
+    inp.style.borderColor='#E74C3C';
+    setTimeout(()=>inp.style.borderColor='',1500);
+    return;
+  }
+  btn.textContent='Subscribed ✓';
+  btn.style.background='#27AE60';
+  inp.value='';
+}
+
+// ── SCROLL REVEAL ──
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.1});
+
+function reveal(el){
+  el.style.opacity='0';
+  el.style.transform='translateY(24px)';
+  el.style.transition='opacity 0.6s ease, transform 0.6s ease';
+  io.observe(el);
+}
+
+document.querySelectorAll('.cred-item,.analysis-topic,.perf-big-stat,.monthly-breakdown').forEach(reveal);
+</script>
+</body>
+</html>
